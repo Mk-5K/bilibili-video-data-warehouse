@@ -9,8 +9,8 @@ plt.rcParams['axes.unicode_minus'] = False
 
 con = duckdb.connect("video_warehouse.duckdb")
 
-st.set_page_config(page_title="短视频AIGC数仓分析看板", layout="wide")
-st.title("短视频内容流量分析看板｜AIGC数据项目")
+st.set_page_config(page_title="B站视频分析看板", layout="wide")
+st.title("视频内容流量分析看板")
 
 # 关联拿到标签+指标+score
 sql = """
