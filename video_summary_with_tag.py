@@ -9,7 +9,7 @@ con = duckdb.connect("video_warehouse.duckdb")
 df_sum = con.sql("SELECT * FROM video_summary_with_tag").df()
 
 # 基础描述统计
-print("\n==== 步骤2：指标描述统计 ====")
+print("\n指标描述统计")
 print(df_sum[["play_48h_total","play_long_tail","play_total_30d"]].describe())
 
 # 用四分位数划分爆款 / 普通 / 低流量（基于30天总播放）
@@ -28,7 +28,7 @@ def tag_flow_level(val):
 
 df_sum["flow_level"] = df_sum["play_total_30d"].apply(tag_flow_level)
 
-print("\n==== 流量分级结果 ====")
+print("\n流量分级结果 ")
 print(df_sum[["video_id","play_total_30d","flow_level","cp_group","content_type"]])
 
 df_sum.to_csv("video_summary_with_tag_result.csv", index=False, encoding="utf-8-sig")
@@ -46,7 +46,7 @@ FROM video_summary_with_tag
 GROUP BY content_type;
 """
 df_group = con.sql(group_sql).df()
-print("\n==== 步骤3 SQL分组统计结果 ====")
+print("\nSQL分组统计结果")
 print(df_group)
 
 
@@ -82,7 +82,7 @@ df_corr = con.sql(corr_sql).df()
 
 #计算皮尔逊相关系数
 corr_matrix = df_corr.corr()
-print("\n==== 相关系数矩阵 ====")
+print("\n相关系数矩阵")
 print(corr_matrix)
 
 #绘制热力图
@@ -116,13 +116,13 @@ df_score["score"] = (
 
 # 按分数倒序
 df_score = df_score.sort_values("score", ascending=False)
-print("\n==== 步骤6 视频综合打分排名 ====")
+print("\n视频综合打分排名")
 print(df_score[["video_id","content_type","score"]])
 
 # 柱状图：视频综合得分排名
 plt.figure(figsize=(10,5))
 sns.barplot(data=df_score, x="video_id", y="score", hue="content_type", legend=False)
-plt.title("短视频内容综合得分排名")
+plt.title("视频内容综合得分排名")
 plt.xlabel("video_id")
 plt.ylabel("综合得分")
 plt.tight_layout()
