@@ -1,5 +1,5 @@
 B站视频流量离线数仓分析项目
-轻量化单机数仓项目，面向数据工程 / 数据分析实习简历。
+轻量化单机数仓项目，面向数据工程 数据分析
 
 技术栈
 DuckDB | Python | Pandas | Streamlit | Seaborn | Matplotlib
